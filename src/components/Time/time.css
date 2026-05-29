@@ -1,3 +1,18 @@
 .time-card {
     grid-column: span 3;
+    place-content: center;
+    text-align: center;
+}
+.date {
+    color: #7E8495
+}
+.time {
+    margin-bottom: 8px;
+    font-size: 2.4rem;
+    color: #0c0131;
+
+    span {
+        color: #7e59f5;
+        font-size: 1.3rem;
+    }
 }
