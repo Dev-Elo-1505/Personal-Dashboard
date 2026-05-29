@@ -1,3 +1,57 @@
 .quote-card {
     grid-column: span 3;
+    position: relative;
+}
+
+.sparkles {
+    text-align: right;
+}
+
+.quote-icon {
+    transform: rotate(180deg)
+}
+
+.body {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 45px
+    
+}
+
+.quote-text {
+    max-width: 280px;
+    text-align: center;
+    color: #111;
+    margin-bottom: 12px;
+}
+
+.small-quote {
+    font-size: 1.2rem
+}
+
+.lg-quote {
+    font-size: 0.9rem
+}
+
+.subtext{
+    color: #7E59F5;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center
+}
+
+.new-qt {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid #eee;
+    padding: 0.6rem 1rem;
+    border-radius: 24px;
+    background: transparent;
+    cursor: pointer;
+    position: absolute;
+    bottom: 16px;
 }

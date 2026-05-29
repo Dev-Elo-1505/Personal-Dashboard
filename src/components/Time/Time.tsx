@@ -1,8 +1,8 @@
 import "./time.css";
-import "../../App.css";
+
 
 const Time = () => {
-  return <section className="time-card">Time</section>;
+  return <section className="time-card top-card">Time</section>;
 };
 
 export default Time;
