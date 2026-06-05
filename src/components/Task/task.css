@@ -1,3 +1,92 @@
 .task-card {
-    grid-column: span 4;
+  grid-column: span 4;
+}
+
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  h3 {
+    font-weight: 600;
+    font-size: 1.8rem;
+  }
+
+  form {
+    display: flex;
+    gap: 4px;
+
+    button {
+      background-color: #7e59f5;
+      border-radius: 8px;
+      border: 0;
+      padding: 0.4rem;
+      cursor: pointer;
+    }
+  }
+}
+
+input {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  outline: 0;
+  border: 1px solid #bbb;
+  font-size: 1.4rem;
+  width: 220px;
+  
+}
+
+/* Task Item */
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+ 
+    
+
+
+    label {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+}
+
+.native-checkbox {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #edecfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.native-checkbox:checked ~ .custom-checkbox {
+  background-color: #0aa431;
+  border-color: transparent;
+}
+
+.striked {
+  text-decoration: line-through;
+  color: #ccc
+}
+
+.trash-btn {
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
 }
