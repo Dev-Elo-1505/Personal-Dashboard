@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import "./task.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TaskItem from "./TaskItem";
 
 interface TaskType {
@@ -11,7 +11,18 @@ interface TaskType {
 
 const Task = () => {
   const [task, setTask] = useState("");
-  const [taskList, setTaskList] = useState<TaskType[]>([])
+  const [taskList, setTaskList] = useState<TaskType[]>(() => {
+    let savedTasks = localStorage.getItem('tasks')
+    if (savedTasks) {
+      return JSON.parse(savedTasks)
+    } else {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(taskList))
+  }, [taskList])
   
 
   const addTask = (e: React.FormEvent<HTMLFormElement>) => {
@@ -34,6 +45,10 @@ const Task = () => {
     setTaskList(prev => prev.map(task => task.id === id ? {...task, isCompleted: !task.isCompleted} : task))
   }
 
+  const clearCompleted = () => {
+    setTaskList(prev => prev.filter(task => task.isCompleted === false))
+  }
+
   return (
     <section className="task-card bottom-card">
       <header>
@@ -49,10 +64,14 @@ const Task = () => {
           </button>
         </form>
       </header>
-      <div>
+      <div className="scrollable-container">
         {taskList.map((t) => (
           <TaskItem key={t.id} title={t.content} checked={t.isCompleted} onDelete={deleteTask} setChecked={handleCheck} id={t.id} />
         ))}
+      </div>
+      <div className="actions">
+        <p onClick={clearCompleted}>Clear completed</p>
+        <p>{taskList.filter(task => task.isCompleted).length} of {taskList.length} completed</p>
       </div>
     </section>
   );

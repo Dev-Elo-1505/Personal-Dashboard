@@ -2,8 +2,6 @@
   grid-column: span 4;
 }
 
-
-
 header {
   display: flex;
   align-items: center;
@@ -37,32 +35,47 @@ input {
   border: 1px solid #bbb;
   font-size: 1.4rem;
   width: 220px;
-  
 }
 
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.actions p:first-child {
+    color: red;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
 /* Task Item */
+.scrollable-container {
+  height: 260px;
+  overflow-y: auto;
+}
+
 .task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+
+  label {
     display: flex;
+    gap: 12px;
     align-items: center;
-    justify-content: space-between;
-    margin-top: 12px;
- 
-    
-
-
-    label {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
+  }
 }
 
 .native-checkbox {
-    position: absolute;
-    opacity: 0;
-    cursor: pointer;
-    height: 0;
-    width: 0;
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
 }
 
 .custom-checkbox {
@@ -82,7 +95,7 @@ input {
 
 .striked {
   text-decoration: line-through;
-  color: #ccc
+  color: #ccc;
 }
 
 .trash-btn {
